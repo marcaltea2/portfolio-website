@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { GeistPixelSquare } from "geist/font/pixel";
 import Navbar from "@/components/layout/Navbar";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 
 import "./globals.css";
 
@@ -27,11 +28,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-[#444444]">
-        <div className="min-h-screen lg:flex">
-          <Navbar />
+        <ThemeProvider>
+          <div className="min-h-screen lg:flex">
+            <Navbar />
 
-          <main className="min-w-0 flex-1">{children}</main>
-        </div>
+            <main className="min-w-0 flex-1">{children}</main>
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
