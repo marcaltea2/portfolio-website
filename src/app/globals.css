@@ -5,6 +5,7 @@
 :root {
   --background: #ffffff;
   --foreground: #444444;
+  --heading: #000000;
   --border: #eaeaea;
   --muted: #777777;
 }
@@ -12,6 +13,7 @@
 .dark {
   --background: #111111;
   --foreground: #e5e5e5;
+  --heading: #ffffff
   --border: #333333;
   --muted: #a3a3a3;
 }
@@ -19,6 +21,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
   --color-border: var(--border);
   --color-muted: var(--muted);
 

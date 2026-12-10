@@ -172,15 +172,11 @@ export default function Navbar() {
               href="/"
               className="
                 font-pixel text-xl font-normal
-                text-foreground
+                text-heading
               "
             >
               Chino Altea
             </Link>
-
-            <p className="mt-1 font-mono text-xs text-muted">
-              Software Engineer
-            </p>
           </div>
 
           {/* Navigation Links */}

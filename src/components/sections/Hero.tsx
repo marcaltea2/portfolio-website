@@ -27,7 +27,7 @@ export default function Hero() {
 
                     {/* Name */}
                     <div>
-                        <h1 className="font-pixel text-4xl font-semibold tracking-tight text-foreground">
+                        <h1 className="font-pixel text-4xl tracking-tight text-heading">
                             Chino Altea
                         </h1>
                     </div>
