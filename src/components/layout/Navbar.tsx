@@ -152,7 +152,7 @@ export default function Navbar() {
           transition-transform duration-300 ease-in-out
 
           lg:sticky lg:top-0 lg:h-screen
-          lg:w-65 lg:shrink-0
+          lg:w-56 lg:shrink-0
           lg:translate-x-0
           lg:border-r lg:border-border
 
