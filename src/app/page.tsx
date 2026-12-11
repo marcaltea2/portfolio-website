@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import ProfessionalHighlights from "@/components/sections/ProfessionalHighlights";
+import Projects from "@/components/sections/Projects";
 
 export default function Home() {
   return (
@@ -9,6 +10,9 @@ export default function Home() {
         <ProfessionalHighlights />
       </div>
 
+      <div className="mx-auto w-full max-w-4xl sm:px-6 md:px-8 lg:px-18">
+        <Projects />
+      </div>
     </>
   );
 }

@@ -6,7 +6,7 @@ export default function ProfessionalHighlights() {
   return (
     <section
       aria-label="Professional highlights"
-      className="w-full py-12 lg:py-0"
+      className="w-full py-14 lg:py-0"
     >
       {/* Expertise */}
       <div className="grid grid-cols-3 border-t border-border">
