@@ -12,7 +12,9 @@ const themes = [
 
 export default function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+
   const [mounted, setMounted] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
@@ -21,6 +23,105 @@ export default function ThemeToggle() {
 
     return () => window.clearTimeout(timeout);
   }, []);
+
+  const changeTheme = async (
+    newTheme: string,
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
+    if (isAnimating || theme === newTheme) return;
+
+    // Respect reduced-motion preferences
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      !document.startViewTransition ||
+      prefersReducedMotion
+    ) {
+      setTheme(newTheme);
+      return;
+    }
+
+    // Get the clicked button's position
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    // Calculate radius needed to cover the viewport
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const clipPath = [
+      `circle(0px at ${x}px ${y}px)`,
+      `circle(${endRadius}px at ${x}px ${y}px)`,
+    ];
+
+    // Determine the actual resulting theme
+    const targetTheme =
+      newTheme === "system"
+        ? window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+        : newTheme;
+
+    setIsAnimating(true);
+
+    try {
+      const transition = document.startViewTransition(async () => {
+        setTheme(newTheme);
+
+        // Wait for next-themes to update the HTML class
+        if (
+          !document.documentElement.classList.contains(targetTheme)
+        ) {
+          await new Promise<void>((resolve) => {
+            const observer = new MutationObserver(() => {
+              if (
+                document.documentElement.classList.contains(targetTheme)
+              ) {
+                observer.disconnect();
+                resolve();
+              }
+            });
+
+            observer.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ["class"],
+            });
+
+            // Avoid waiting indefinitely if the update fails
+            window.setTimeout(() => {
+              observer.disconnect();
+              resolve();
+            }, 1000);
+          });
+        }
+      });
+
+      await transition.ready;
+
+      document.documentElement.animate(
+        {
+          clipPath,
+        },
+        {
+          duration: 650,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+
+      await transition.finished;
+    } catch {
+      // Theme changes even if the animation is unavailable
+    } finally {
+      setIsAnimating(false);
+    }
+  };
 
   return (
     <div
@@ -40,8 +141,8 @@ export default function ThemeToggle() {
           <button
             key={item.value}
             type="button"
-            onClick={() => setTheme(item.value)}
-            disabled={!mounted}
+            onClick={(event) => changeTheme(item.value, event)}
+            disabled={!mounted || isAnimating}
             aria-label={`${item.label} theme`}
             aria-pressed={isActive}
             title={`${item.label} theme`}

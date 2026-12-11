@@ -13,7 +13,7 @@
 .dark {
   --background: #111111;
   --foreground: #e5e5e5;
-  --heading: #ffffff
+  --heading: #ffffff;
   --border: #333333;
   --muted: #a3a3a3;
 }
@@ -39,4 +39,27 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Circular theme transition */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
