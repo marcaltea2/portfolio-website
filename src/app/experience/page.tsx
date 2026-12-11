@@ -41,7 +41,7 @@ export default function ExperiencePage() {
       {/* Page Header */}
       <div className="mb-12">
 
-        <h1 className="font-pixel text-3xl text-heading md:text-3xl">
+        <h1 className="font-pixel text-3xl text-heading md:text-4xl">
           Experience
         </h1>
 
