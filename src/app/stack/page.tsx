@@ -84,13 +84,6 @@ export default function StackPage() {
         })}
       </div>
 
-      {/* Footer */}
-      <div className="mt-16 border-t border-border pt-6">
-        <p className="font-mono text-xs text-muted">
-          Always learning. Always building.
-        </p>
-      </div>
-
     </div>
   );
 }
