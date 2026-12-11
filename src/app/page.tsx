@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import ProfessionalHighlights from "@/components/sections/ProfessionalHighlights";
 import Projects from "@/components/sections/Projects";
+import Experience from "@/components/sections/Experience";
 
 export default function Home() {
   return (
@@ -12,6 +13,10 @@ export default function Home() {
 
       <div className="mx-auto w-full max-w-4xl sm:px-6 md:px-8 lg:px-18">
         <Projects />
+      </div>
+
+      <div className="mx-auto w-full max-w-4xl px-6 sm:px-6 md:px-8 lg:px-18">    
+        <Experience />
       </div>
     </>
   );

@@ -8,7 +8,7 @@ export default function Hero() {
     return (
         <section
             id="hero"
-            className="mx-auto w-full max-w-5xl lg:py-20"
+            className="mx-auto w-full max-w-5xl py-14 lg:py-20"
         >
             <div className="flex flex-col items-start gap-8 sm:flex-row">
 

@@ -16,7 +16,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative w-full lg:py-20"
+      className="relative w-full py-14 lg:py-20"
     >
       {/* Section Header */}
       <div
@@ -120,7 +120,8 @@ export default function Projects() {
             <div
             className="
                 relative z-20
-                w-105
+                w-80
+                sm:w-105
                 max-w-[calc(100%-24px)]
 
                 transition-transform

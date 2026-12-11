@@ -5,8 +5,8 @@ import {expertise, statistics} from "@/data/Expertise";
 export default function ProfessionalHighlights() {
   return (
     <section
-      aria-label="Professional highlights"
-      className="w-full py-14 lg:py-0"
+      id="Professional highlights"
+      className="w-full"
     >
       {/* Expertise */}
       <div className="grid grid-cols-3 border-t border-border">
