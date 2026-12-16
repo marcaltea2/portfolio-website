@@ -1,6 +1,9 @@
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
-import { Project } from "@/data/Projects";
+
+
+import type { Project } from "@/data/Projects";
 
 interface ProjectCardProps {
   project: Project;
@@ -15,93 +18,77 @@ export default function ProjectCard({
     <article
       className={`
         flex flex-col
+        overflow-hidden
         rounded-3xl
         border border-border
         bg-background
-        p-6
+  
         shadow-xl
         ${className}
       `}
     >
-      {/* Technology Badges */}
-      <div className="mb-6 flex flex-wrap gap-2">
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="
-              rounded-full border border-border
-              px-3 py-1
-              font-mono text-[10px]
-              text-muted
-            "
-          >
-            {tech}
-          </span>
-        ))}
+
+      {/* Project Image */}
+      <div className="w-full overflow-hidden rounded-2xl border border-border">
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={`${project.title} interface preview`}
+            width={1920}
+            height={1080}
+            sizes="(max-width: 640px) 320px, 420px"
+            className="block h-auto w-full"
+          />
+        ) : (
+          <div className="flex aspect-video items-center justify-center bg-neutral-100 dark:bg-neutral-900">
+            <span className="font-mono text-xs text-muted">
+              Preview coming soon
+            </span>
+          </div>
+        )}
       </div>
-
-      {/* Project Title */}
-      <div className="mb-4 flex items-center gap-3">
-        <div
-          className="
-            flex h-12 w-12 items-center justify-center
-            rounded-xl bg-neutral-100
-            dark:bg-neutral-800
-          "
-        >
-          <span className="font-pixel text-xl text-heading">
-            {project.title.charAt(0)}
-          </span>
-        </div>
-
-        <h3 className="font-mono text-lg text-heading">
-          {project.title}
-        </h3>
-      </div>
-
-      {/* Description */}
-      <p className="mb-8 flex-1 font-sans text-sm leading-relaxed text-foreground">
-        {project.description}
-      </p>
 
       {/* Actions */}
-      <div className="flex flex-wrap gap-3">
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex items-center gap-2
-              rounded-lg border border-border
-              px-3 py-2
-              font-mono text-xs text-foreground
-              hover:bg-neutral-100
-              dark:hover:bg-neutral-800
-            "
-          >
-            <Github size={15} />
-            GitHub
-          </a>
-        )}
+      {(project.github || project.demo) && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                inline-flex items-center gap-2
+                rounded-lg border border-border
+                px-3 py-2
+                font-mono text-xs text-foreground
+                transition-colors
+                hover:bg-neutral-100
+                dark:hover:bg-neutral-800
+              "
+            >
+              <Github size={15} />
+              GitHub
+            </a>
+          )}
 
-        {project.demo && (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="
-              inline-flex items-center gap-2
-              rounded-lg bg-heading
-              px-3 py-2
-              font-mono text-xs text-background
-            "
-          >
-            <ExternalLink size={15} />
-            Live Demo
-          </a>
-        )}
-      </div>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                inline-flex items-center gap-2
+                rounded-lg bg-heading
+                px-3 py-2
+                font-mono text-xs text-background
+              "
+            >
+              <ExternalLink size={15} />
+              Live Demo
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }

@@ -44,8 +44,8 @@ export default function Projects() {
         </Link>
       </div>
 
-        {/* Card Stage */}
-        <div
+      {/* Card Stage */}
+      <div
         className="
             relative flex h-100
             items-center justify-center
@@ -54,14 +54,15 @@ export default function Projects() {
             md:-mx-8
             lg:-mx-18
         "
-        >
+      >
         {/* Left Card */}
         {leftProject && (
-            <div
+          <div
             className="
                 absolute left-1/2 top-1/2 z-10
-                w-105
-
+                w-72
+                sm:w-105
+                
                 translate-x-[-95%]
                 -translate-y-1/2
                 -rotate-12
@@ -77,20 +78,21 @@ export default function Projects() {
 
                 motion-reduce:transition-none
             "
-            >
+          >
             <ProjectCard
-                project={leftProject}
-                className="w-full shadow-lg"
+              project={leftProject}
+              className="w-full shadow-lg"
             />
-            </div>
+          </div>
         )}
 
         {/* Right Card */}
         {rightProject && (
-            <div
+          <div
             className="
                 absolute left-1/2 top-1/2 z-10
-                w-105
+                w-72
+                sm:w-105
 
                 translate-x-[-5%]
                 -translate-y-1/2
@@ -107,17 +109,17 @@ export default function Projects() {
 
                 motion-reduce:transition-none
             "
-            >
+          >
             <ProjectCard
-                project={rightProject}
-                className="w-full shadow-lg"
+              project={rightProject}
+              className="w-full shadow-xl"
             />
-            </div>
+          </div>
         )}
 
         {/* Center Card */}
         {centerProject && (
-            <div
+          <div
             className="
                 relative z-20
                 w-80
@@ -131,19 +133,14 @@ export default function Projects() {
 
                 motion-reduce:transition-none
             "
-            >
+          >
             <ProjectCard
-                project={centerProject}
-                className="
-                min-h-80 w-full
-                shadow-xl
-                transition-shadow duration-500
-                hover:shadow-2xl
-                "
+              project={centerProject}
+              className="w-full shadow-xl"
             />
-            </div>
+          </div>
         )}
-        </div>
+      </div>
     </section>
   );
 }
