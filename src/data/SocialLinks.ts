@@ -15,7 +15,7 @@ export const socialLinks = [
   },
   {
     label: "Resume",
-    href: "/resume.pdf",
+    href: "/resume/Altea-Marc-Chino-N.-CV.pdf",
     icon: FileText,
   },
 ];
