@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -23,7 +24,6 @@ export default function ProjectsPage() {
 
             {/* Page Header */}
             <div className="mb-14">
-
                 <h1 className="font-pixel text-3xl text-heading md:text-4xl">
                     Projects
                 </h1>
@@ -40,8 +40,22 @@ export default function ProjectsPage() {
                     {projects.map((project) => (
                         <article
                             key={project.id}
-                            className="border-b border-border py-7"
+                            className="border-b border-border py-8"
                         >
+                            {/* Project Image */}
+                            {project.image && (
+                                <div className="mb-6 overflow-hidden rounded-lg border border-border bg-muted/5">
+                                    <Image
+                                        src={project.image}
+                                        alt={`${project.title} project preview`}
+                                        width={1200}
+                                        height={750}
+                                        className="h-auto w-full object-contain"
+                                        sizes="(max-width: 768px) 100vw, 896px"
+                                    />
+                                </div>
+                            )}
+
                             {/* Project Title */}
                             <div className="flex items-start justify-between gap-4">
                                 <h2 className="font-sans text-base font-semibold text-heading">
@@ -65,6 +79,7 @@ export default function ProjectsPage() {
                             <p className="mt-3 font-sans text-sm leading-7 text-foreground">
                                 {project.description}
                             </p>
+
                             {/* Technologies */}
                             <div className="mt-5 flex flex-wrap gap-2">
                                 {project.technologies.map((technology) => (
