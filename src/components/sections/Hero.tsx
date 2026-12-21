@@ -64,6 +64,7 @@ export default function Hero() {
                         {socialLinks.map((link) => {
                             const Icon = link.icon;
                             const isExternal = link.href.startsWith("http");
+                            const isDownload = link.label === "Resume";
 
                             return (
                                 <a
@@ -71,12 +72,13 @@ export default function Hero() {
                                     href={link.href}
                                     target={isExternal ? "_blank" : undefined}
                                     rel={isExternal ? "noopener noreferrer" : undefined}
+                                    download={isDownload ? true : undefined}
                                     aria-label={link.label}
                                     className="group flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-foreground"
                                 >
                                     <Icon size={17} strokeWidth={1.7} />
 
-                                    <span>{link.label}</span>
+                                    <span>{isDownload ? "Download CV" : link.label}</span>
 
                                     {isExternal && (
                                         <ArrowUpRight
