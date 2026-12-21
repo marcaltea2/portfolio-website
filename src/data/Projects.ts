@@ -7,6 +7,7 @@ import hospalconsulting from "@/assets/images/projects/hospal-consulting.png";
 import lims from "@/assets/images/projects/laboratory-issue-management-system.png";
 import mapws from "@/assets/images/projects/marketing-approval-workflow-system.png";
 import seira from "@/assets/images/projects/seira-cosmetics.png";
+import thesis from "@/assets/images/projects/motorcycle-plate-number-recognition-system.png";
 export interface Project {
   id: number;
   title: string;
@@ -197,6 +198,32 @@ export const projects: Project[] = [
       "LINQ",
       "Azure DevOps",
       "CI/CD",
+    ],
+    featured: true,
+  },
+
+  {
+    id: 9,
+    title: "No Helmet and Overloading Motorcycle Rider Recognition System",
+    shortDescription:
+      "A computer vision-based system that detects motorcycle violations and recognizes license plate numbers using CCTV footage.",
+    description:
+      "A deep learning-based motorcycle violation detection and license plate recognition system developed as an undergraduate thesis project. The system leverages a YOLOv3 deep learning model trained on a custom dataset using Google Colab to detect motorcycle traffic violations, specifically helmet violations and motorcycle overloading. Developed using Python and OpenCV for image processing and real-time object detection, the system processes CCTV camera footage to identify violating motorcycles and recognize or extract their corresponding license plate numbers. Raspberry Pi 3 serves as the hardware platform for deployment, while a PHP-based web application provides an interface for monitoring, recording, and managing detected violations. The trained model was integrated with TensorFlow for model execution and deployment.",
+    image: thesis,
+
+    technologies: [
+      "Python",
+      "OpenCV",
+      "YOLOv3",
+      "TensorFlow",
+      "Google Colab",
+      "Custom Dataset",
+      "CCTV Camera",
+      "Raspberry Pi 3",
+      "PHP",
+      "HTML",
+      "CSS",
+      "JavaScript",
     ],
     featured: true,
   },
