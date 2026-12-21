@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
     return (
-        <div className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
+        <main className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
             {/* Back Navigation */}
             <Link
                 href="/#projects"
@@ -122,6 +122,12 @@ export default function ProjectsPage() {
                     ))}
                 </div>
             </section>
-        </div>
+            {/* Footer */}
+            <div className="mt-16 border-t border-border pt-6">
+                <p className="font-mono text-xs text-muted">
+                    Turning ideas into functional, meaningful digital experiences
+                </p>
+            </div>
+        </main>
     );
 }

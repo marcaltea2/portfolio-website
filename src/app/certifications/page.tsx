@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CertificationsPage() {
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
+    <main className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
 
       {/* Back Navigation */}
       <Link
@@ -59,6 +59,6 @@ export default function CertificationsPage() {
           Continuously learning and improving my craft.
         </p>
       </div>
-    </div>
+    </main>
   );
 }

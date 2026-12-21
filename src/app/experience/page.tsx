@@ -143,6 +143,12 @@ export default function ExperiencePage() {
           </article>
         ))}
       </div>
+      {/* Footer */}
+      <div className="mt-16 border-t border-border pt-6">
+        <p className="font-mono text-xs text-muted">
+          Growing through experience, learning from every challenge.
+        </p>
+      </div>
     </main>
   );
 }

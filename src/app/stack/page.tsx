@@ -16,7 +16,7 @@ export default function StackPage() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
+    <main className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-6 md:px-8 lg:px-18">
 
       {/* Back Navigation */}
       <Link
@@ -83,7 +83,12 @@ export default function StackPage() {
           );
         })}
       </div>
-
-    </div>
+      {/* Footer */}
+      <div className="mt-16 border-t border-border pt-6">
+        <p className="font-mono text-xs text-muted">
+          Building with modern technologies, always exploring what&apos;s next
+        </p>
+      </div>
+    </main>
   );
 }
