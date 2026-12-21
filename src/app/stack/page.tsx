@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 
 import { stacks } from "@/data/Stacks";
+import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: "Tech Stack | Chino Altea",
@@ -84,11 +85,7 @@ export default function StackPage() {
         })}
       </div>
       {/* Footer */}
-      <div className="mt-16 border-t border-border pt-6">
-        <p className="font-mono text-xs text-muted">
-          Building with modern technologies, always exploring what&apos;s next
-        </p>
-      </div>
+      <Footer message="Building with modern technologies, always exploring what&apos;s next"/>
     </main>
   );
 }

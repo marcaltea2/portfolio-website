@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, MapPin, BriefcaseBusiness } from "lucide-react";
 
 import { experience } from "@/data/Experience";
+import Footer from "@/components/layout/Footer";
 
 export const metadata = {
   title: "Experience | Chino Altea",
@@ -56,7 +57,7 @@ export default function ExperiencePage() {
         {sortedExperiences.map((item) => (
           <article
             key={item.id}
-            className="border-b border-border py-8 md:py-10"
+            className="border-b border-border py-8 md:py-10 last:border-b-0"
           >
             {/* Position and Dates */}
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
@@ -144,11 +145,7 @@ export default function ExperiencePage() {
         ))}
       </div>
       {/* Footer */}
-      <div className="mt-16 border-t border-border pt-6">
-        <p className="font-mono text-xs text-muted">
-          Growing through experience, learning from every challenge.
-        </p>
-      </div>
+      <Footer message = "Growing through experience, learning from every challenge." />
     </main>
   );
 }

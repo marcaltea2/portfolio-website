@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 
 import { projects } from "@/data/Projects";
+import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
     title: "Projects | Chino Altea",
@@ -40,7 +41,7 @@ export default function ProjectsPage() {
                     {projects.map((project) => (
                         <article
                             key={project.id}
-                            className="border-b border-border py-8"
+                            className="border-b border-border last:border-b-0 py-8"
                         >
                             {/* Project Image */}
                             {project.image && (
@@ -123,11 +124,7 @@ export default function ProjectsPage() {
                 </div>
             </section>
             {/* Footer */}
-            <div className="mt-16 border-t border-border pt-6">
-                <p className="font-mono text-xs text-muted">
-                    Turning ideas into functional, meaningful digital experiences
-                </p>
-            </div>
+            <Footer message="Turning ideas into functional, meaningful digital experiences"/>
         </main>
     );
 }
